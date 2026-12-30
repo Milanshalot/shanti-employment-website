@@ -1,0 +1,30 @@
+/* CHANGE COLOURS HERE */
+:root{--main:#0c2854;--highlight:#f7941d;--on-main:#fff}
+
+/* Header stays at the top */
+html body header{position:sticky;top:0;z-index:40;background:#fff;color:#142743;box-shadow:0 2px 14px #0c285418}
+html body header .wrap{min-height:72px;padding-block:8px}
+html body header .logo{height:56px;padding:0}
+html body header nav a{color:#142743}
+.menu-btn{display:none}
+
+/* Home top section */
+html body .home-hero{background:linear-gradient(135deg,var(--main),#163f7d);color:var(--on-main)}
+html body .home-hero h1,html body .home-hero-copy>p,html body .home-hero .home-eyebrow,html body .home-hero .home-proof,html body .home-hero .home-proof strong,html body .home-hero-bottom{color:var(--on-main)}
+html body .home-hero h1 span{color:var(--highlight)}
+html body .home-hero .home-button-primary{background:var(--highlight);color:#142743}
+
+/* Top band on other pages */
+body:not(.home-page) main>section:first-child>.wrap>h2:first-child{background:linear-gradient(135deg,var(--main),#163f7d);color:var(--on-main);padding:36px 24px;border-radius:12px;border-left:8px solid var(--highlight)}
+
+@media (max-width:1000px){
+ html body header.js-menu .wrap{flex-direction:row;flex-wrap:wrap;justify-content:space-between}
+ html body header.js-menu .menu-btn{display:grid;gap:5px;align-content:center;justify-content:center;width:46px;height:46px;background:none;border:0;cursor:pointer}
+ .menu-btn span{display:block;width:28px;height:3px;border-radius:2px;background:#142743;transition:transform .2s}
+ .open .menu-btn span:nth-child(1){transform:translateY(8px) rotate(45deg)}
+ .open .menu-btn span:nth-child(2){opacity:0}
+ .open .menu-btn span:nth-child(3){transform:translateY(-8px) rotate(-45deg)}
+ html body header.js-menu nav{display:none;width:100%}
+ html body header.js-menu.open nav{display:flex;flex-direction:column;align-items:stretch;gap:0;max-height:calc(100vh - 90px);overflow-y:auto}
+ html body header.js-menu nav a{padding:15px 8px;font-size:1.1rem;border-bottom:1px solid #edf0f5}
+}
