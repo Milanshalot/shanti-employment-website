@@ -22,6 +22,8 @@ jobs:
             --instance-ids "${{ secrets.EC2_INSTANCE_ID }}" \
             --document-name "AWS-RunShellScript" \
             --parameters 'commands=[
+              "set -e",
+              "git config --global --add safe.directory /home/ec2-user/shanti-employment-website",
               "cd /home/ec2-user/shanti-employment-website",
               "git pull origin main",
               "docker build -t shanti-website .",
