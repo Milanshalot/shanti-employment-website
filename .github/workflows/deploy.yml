@@ -32,15 +32,17 @@ jobs:
           docker push $ECR_REGISTRY/$ECR_REPOSITORY:latest
 
       - name: Pull & Run Image on EC2 via SSM
+        env:
+          ECR_REGISTRY: ${{ steps.login-ecr.outputs.registry }}
         run: |
           aws ssm send-command \
             --instance-ids "${{ secrets.EC2_INSTANCE_ID }}" \
             --document-name "AWS-RunShellScript" \
-            --parameters 'commands=[
-              "aws ecr get-login-password --region ap-southeast-2 | docker login --username AWS --password-stdin 388439400521.dkr.ecr.ap-southeast-2.amazonaws.com",
-              "docker pull https://amazonaws.com",
-              "docker stop $(docker ps -q) || true",
-              "docker rm $(docker ps -aq) || true",
-              "docker run -d --restart unless-stopped -p 8080:80 https://amazonaws.com",
-              "docker image prune -f"
-            ]'
+            --parameters "commands=[
+              \"aws ecr get-login-password --region ap-southeast-2 | docker login --username AWS --password-stdin $ECR_REGISTRY\",
+              \"docker pull $ECR_REGISTRY/shanti-website:latest\",
+              \"docker stop \$(docker ps -q) || true\",
+              \"docker rm \$(docker ps -aq) || true\",
+              \"docker run -d --restart unless-stopped -p 8080:80 $ECR_REGISTRY/shanti-website:latest\",
+              \"docker image prune -f\"
+            ]"
