@@ -22,11 +22,8 @@ jobs:
             --instance-ids "${{ secrets.EC2_INSTANCE_ID }}" \
             --document-name "AWS-RunShellScript" \
             --parameters 'commands=[
-              "set -e",
-              "git config --global --add safe.directory /home/ec2-user/shanti-employment-website",
-              "cd /home/ec2-user/shanti-employment-website",
-              "git pull origin main",
-              "docker build -t shanti-website .",
+              "su - ec2-user -c \"cd /home/ec2-user/shanti-employment-website && git fetch origin main && git reset --hard origin/main\"",
+              "cd /home/ec2-user/shanti-employment-website && docker build --no-cache -t shanti-website .",
               "docker stop $(docker ps -q) || true",
               "docker rm $(docker ps -aq) || true",
               "docker run -d --restart unless-stopped -p 8080:80 shanti-website"
